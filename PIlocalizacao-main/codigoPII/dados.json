@@ -1,0 +1,189 @@
+{
+    "produtos": [
+      {
+        "nome": "Arroz",
+        "emoji": "🍚",
+        "categoria": "Supermercados",
+        "itens": [
+          {
+            "marca": "Tio João",
+            "mercados": [
+              { "nome": "Varejão Supermercado", "preco": 22.90 },
+              { "nome": "Supermercado Rodrigues", "preco": 21.50 },
+              { "nome": "Mercadinho Santa Rita", "preco": 24.90 }
+            ]
+          },
+          {
+            "marca": "Caçarola",
+            "mercados": [
+              { "nome": "Mercadinho Santa Rita", "preco": 20.90 },
+              { "nome": "Supermercado Rodrigues", "preco": 19.99 },
+              { "nome": "Varejão Supermercado", "preco": 21.90 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Feijão",
+        "emoji": "🫘",
+        "categoria": "Supermercados",
+        "itens": [
+          {
+            "marca": "Kicaldo",
+            "mercados": [
+              { "nome": "Varejão Supermercado", "preco": 8.90 },
+              { "nome": "Supermercado Rodrigues", "preco": 7.99 },
+              { "nome": "Mercadinho Santa Rita", "preco": 9.50 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Macarrão",
+        "emoji": "🍝",
+        "categoria": "Supermercados",
+        "itens": [
+          {
+            "marca": "Vitarella",
+            "mercados": [
+              { "nome": "Varejão Supermercado", "preco": 5.99 },
+              { "nome": "Supermercado Rodrigues", "preco": 5.50 },
+              { "nome": "Mercadinho Santa Rita", "preco": 6.20 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Café",
+        "emoji": "☕",
+        "categoria": "Supermercados",
+        "itens": [
+          {
+            "marca": "Santa Clara",
+            "mercados": [
+              { "nome": "Varejão Supermercado", "preco": 14.90 },
+              { "nome": "Supermercado Rodrigues", "preco": 15.20 },
+              { "nome": "Mercadinho Santa Rita", "preco": 14.50 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Leite",
+        "emoji": "🥛",
+        "categoria": "Supermercados",
+        "itens": [
+          {
+            "marca": "Betânia",
+            "mercados": [
+              { "nome": "Varejão Supermercado", "preco": 6.99 },
+              { "nome": "Supermercado Rodrigues", "preco": 7.20 },
+              { "nome": "Mercadinho Santa Rita", "preco": 6.80 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Dipirona",
+        "emoji": "💊",
+        "categoria": "Farmácias",
+        "itens": [
+          {
+            "marca": "Neo Química",
+            "mercados": [
+              { "nome": "Farmácia Chacon", "preco": 7.50 },
+              { "nome": "Farmácia Santa Cruz", "preco": 6.70 },
+              { "nome": "Farmácia Tradição Rocha", "preco": 6.99 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Paracetamol",
+        "emoji": "💉",
+        "categoria": "Farmácias",
+        "itens": [
+          {
+            "marca": "Tylenol",
+            "mercados": [
+              { "nome": "Farmácia Chacon", "preco": 13.50 },
+              { "nome": "Farmácia Santa Cruz", "preco": 11.99 },
+              { "nome": "Farmácia Tradição Rocha", "preco": 12.90 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Ibuprofeno",
+        "emoji": "🩺",
+        "categoria": "Farmácias",
+        "itens": [
+          {
+            "marca": "Alivium",
+            "mercados": [
+              { "nome": "Farmácia Chacon", "preco": 19.50 },
+              { "nome": "Farmácia Santa Cruz", "preco": 17.99 },
+              { "nome": "Farmácia Tradição Rocha", "preco": 18.90 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Gasolina",
+        "emoji": "⛽",
+        "categoria": "Postos",
+        "itens": [
+          {
+            "marca": "Comum",
+            "mercados": [
+              { "nome": "Posto Santa Rita", "preco": 6.29 },
+              { "nome": "Posto Apollo 11", "preco": 6.19 },
+              { "nome": "Rede StopCar", "preco": 6.35 }
+            ]
+          }
+        ]
+      },
+      {
+        "nome": "Etanol",
+        "emoji": "🛢️",
+        "categoria": "Postos",
+        "itens": [
+          {
+            "marca": "Etanol Comum",
+            "mercados": [
+              { "nome": "Posto Santa Rita", "preco": 4.79 },
+              { "nome": "Posto Apollo 11", "preco": 4.69 },
+              { "nome": "Rede StopCar", "preco": 4.85 }
+            ]
+          }
+        ]
+      }
+    ],
+    "categorias": [
+      {
+        "nome": "Supermercados",
+        "locais": [
+          { "nome": "Varejão Supermercado", "lat": -6.2291, "lon": -36.0123 },
+          { "nome": "Supermercado Rodrigues", "lat": -6.2245, "lon": -36.0150 },
+          { "nome": "Mercadinho Santa Rita", "lat": -6.2310, "lon": -36.0090 }
+        
+        ]
+      },
+      {
+        "nome": "Farmácias",
+        "locais": [
+          { "nome": "Farmácia Chacon", "lat": -6.2272, "lon": -36.0115 },
+          { "nome": "Farmácia Santa Cruz", "lat": -6.2260, "lon": -36.0130 },
+          { "nome": "Farmácia Tradição Rocha", "lat": -6.2285, "lon": -36.0102 }
+        ]
+      },
+      {
+        "nome": "Postos",
+        "locais": [
+          { "nome": "Posto Santa Rita", "lat": -6.2350, "lon": -36.0040 },
+          { "nome": "Posto Apollo 11", "lat": -6.2190, "lon": -36.0210 },
+          { "nome": "Rede StopCar", "lat": -6.2410, "lon": -36.0010 }
+        ]
+      }
+    ]
+  }
