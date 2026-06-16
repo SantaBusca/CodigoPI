@@ -70,15 +70,22 @@ const renderProductList = (filter = "") => {
             : null
         }))
         .sort((a, b) => (a.distancia ?? Infinity) - (b.distancia ?? Infinity))
-        .map(m => `
-          <div class="mercadoLinha">
-            <div>
-              <span>${m.nome}</span>
-              ${m.distancia !== null ? `<small style="color:#777; display:block;">(${m.distancia.toFixed(2)} km de distância)</small>` : ""}
+        .map(m => {
+          const coords = state.coordsMap[m.nome];
+          const dataCoords = coords ? `data-lat="${coords.lat}" data-lon="${coords.lon}"` : "";
+          return `
+            <div class="mercadoLinha${coords ? " mercadoClicavel" : ""}" ${dataCoords}>
+              <div>
+                <span>${m.nome}</span>
+                ${m.distancia !== null ? `<small style="color:#777; display:block;">(${m.distancia.toFixed(2)} km de distância)</small>` : ""}
+              </div>
+              <div class="mercadoPrecoBloco">
+                <strong>${formatPrice(m.preco)}</strong>
+                ${coords ? `<small class="mapsTxt">🗺️ Ver rota</small>` : ""}
+              </div>
             </div>
-            <strong>${formatPrice(m.preco)}</strong>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
       return `
         <div class="produtoComparacao">
@@ -199,22 +206,44 @@ const attachEvents = () => {
 
   btnGeoAtual.addEventListener("click", () => {
     if (!navigator.geolocation) {
-      alert("Geolocalização não é suportada pelo seu navegador.");
+      setStatus("Geolocalização não é suportada pelo seu navegador.");
       return;
     }
     btnGeoAtual.innerText = "Carregando...";
+    btnGeoAtual.disabled = true;
     navigator.geolocation.getCurrentPosition(
       (position) => {
         userLatInput.value = position.coords.latitude.toFixed(6);
         userLonInput.value = position.coords.longitude.toFixed(6);
         btnGeoAtual.innerText = "📍 Localização Ativa";
+        btnGeoAtual.disabled = false;
+        setStatus("Localização obtida com sucesso.");
         handleSearch();
       },
-      () => {
-        alert("Não foi possível obter sua localização. Digite manualmente.");
+      (error) => {
         btnGeoAtual.innerText = "📍 Usar minha localização";
-      }
+        btnGeoAtual.disabled = false;
+        const msgs = {
+          [error.PERMISSION_DENIED]: "Permissão negada. Clique no cadeado da barra de endereço e permita a localização.",
+          [error.POSITION_UNAVAILABLE]: "Localização indisponível. Verifique o GPS ou digite as coordenadas manualmente.",
+          [error.TIMEOUT]: "Tempo esgotado. Tente novamente ou digite as coordenadas manualmente.",
+        };
+        setStatus(msgs[error.code] || "Erro ao obter localização. Digite manualmente.");
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
+  });
+
+  grid.addEventListener("click", (event) => {
+    const linha = event.target.closest(".mercadoClicavel");
+    if (!linha) return;
+    const destLat = linha.dataset.lat;
+    const destLon = linha.dataset.lon;
+    const userLocation = getUserLocation();
+    const url = userLocation
+      ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lon}&destination=${destLat},${destLon}&travelmode=driving`
+      : `https://www.google.com/maps/search/?api=1&query=${destLat},${destLon}`;
+    window.open(url, "_blank");
   });
 };
 

@@ -304,9 +304,45 @@
     padding:10px 0;
     border-bottom:1px solid #2a2a34;
   }
-  
+
   .mercadoLinha:last-child{
     border-bottom:none;
+  }
+
+  .mercadoClicavel {
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 10px 6px;
+    margin: 0 -6px;
+    transition: background 0.2s;
+  }
+
+  .mercadoClicavel:hover {
+    background: #1a1a22;
+  }
+
+  .mercadoPrecoBloco {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+  }
+
+  .mapsTxt {
+    font-size: 11px;
+    color: #e8ff47;
+  }
+
+  .geoBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .status {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #777;
+    min-height: 18px;
   }
   
   .empty{
