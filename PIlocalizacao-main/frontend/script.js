@@ -240,10 +240,26 @@ const attachEvents = () => {
     const destLat = linha.dataset.lat;
     const destLon = linha.dataset.lon;
     const userLocation = getUserLocation();
-    const url = userLocation
-      ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lon}&destination=${destLat},${destLon}&travelmode=driving`
-      : `https://www.google.com/maps/search/?api=1&query=${destLat},${destLon}`;
-    window.open(url, "_blank");
+
+    if (userLocation) {
+      window.open(
+        `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lon}&destination=${destLat},${destLon}&travelmode=driving`,
+        "_blank"
+      );
+    } else if (navigator.geolocation) {
+      const newTab = window.open("", "_blank");
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          newTab.location.href = `https://www.google.com/maps/dir/?api=1&origin=${position.coords.latitude},${position.coords.longitude}&destination=${destLat},${destLon}&travelmode=driving`;
+        },
+        () => {
+          newTab.location.href = `https://www.google.com/maps/search/?api=1&query=${destLat},${destLon}`;
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    } else {
+      window.open(`https://www.google.com/maps/search/?api=1&query=${destLat},${destLon}`, "_blank");
+    }
   });
 };
 
